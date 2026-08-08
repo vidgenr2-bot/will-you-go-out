@@ -9,10 +9,10 @@ let dodges = 0;
 const noMessages = ['Are you sure?', 'Really sure?', 'Think again 😄', 'That button is shy!', 'Okay okay, I get it!'];
 
 noButton.addEventListener('pointerenter', () => {
-  if (dodges >= noMessages.length - 1) return;
-  noButton.textContent = noMessages[dodges++];
-  const x = Math.round((Math.random() - .5) * 56);
-  const y = Math.round((Math.random() - .5) * 24);
+  noButton.textContent = noMessages[dodges % noMessages.length];
+  dodges += 1;
+  const x = Math.round((Math.random() - .5) * 88);
+  const y = Math.round((Math.random() - .5) * 42);
   noButton.style.transform = `translate(${x}px, ${y}px)`;
 });
 
